@@ -5,21 +5,21 @@ import { deployments, ethers } from 'hardhat'
 
 import { Options } from '@layerzerolabs/lz-v2-utilities'
 
-describe('BillionsNetworkTokenAdapter Test', function () {
+describe('MyOFTAdapter Test', function () {
     // Constant representing a mock Endpoint ID for testing purposes
     const eidA = 1
     const eidB = 2
     // Declaration of variables to be used in the test suite
-    let BillionsNetworkTokenAdapter: ContractFactory
-    let BillionsNetworkToken: ContractFactory
+    let MyOFTAdapter: ContractFactory
+    let MyOFT: ContractFactory
     let ERC20Mock: ContractFactory
     let EndpointV2Mock: ContractFactory
     let ownerA: SignerWithAddress
     let ownerB: SignerWithAddress
     let endpointOwner: SignerWithAddress
     let token: Contract
-    let billionsNetworkTokenAdapter: Contract
-    let billionsNetworkTokenB: Contract
+    let myOFTAdapter: Contract
+    let myOFTB: Contract
     let mockEndpointV2A: Contract
     let mockEndpointV2B: Contract
 
@@ -28,9 +28,9 @@ describe('BillionsNetworkTokenAdapter Test', function () {
         // Contract factory for our tested contract
         //
         // We are using a derived contract that exposes a mint() function for testing purposes
-        BillionsNetworkTokenAdapter = await ethers.getContractFactory('BillionsNetworkTokenAdapterMock')
+        MyOFTAdapter = await ethers.getContractFactory('MyOFTAdapterMock')
 
-        BillionsNetworkToken = await ethers.getContractFactory('BillionsNetworkTokenMock')
+        MyOFT = await ethers.getContractFactory('MyOFTMock')
 
         ERC20Mock = await ethers.getContractFactory('MyERC20Mock')
 
@@ -58,35 +58,22 @@ describe('BillionsNetworkTokenAdapter Test', function () {
 
         token = await ERC20Mock.deploy('Token', 'TOKEN')
 
-        // Deploying two instances of BillionsNetworkToken contract with different identifiers and linking them to the mock LZEndpoint
-        billionsNetworkTokenAdapter = await BillionsNetworkTokenAdapter.deploy(
-            token.address,
-            mockEndpointV2A.address,
-            ownerA.address
-        )
-        billionsNetworkTokenB = await BillionsNetworkToken.deploy(
-            'Billions Network Token',
-            'BILL',
-            mockEndpointV2B.address,
-            ownerB.address
-        )
+        // Deploying two instances of MyOFT contract with different identifiers and linking them to the mock LZEndpoint
+        myOFTAdapter = await MyOFTAdapter.deploy(token.address, mockEndpointV2A.address, ownerA.address)
+        myOFTB = await MyOFT.deploy('bOFT', 'bOFT', mockEndpointV2B.address, ownerB.address)
 
-        // Setting destination endpoints in the LZEndpoint mock for each BillionsNetworkToken instance
-        await mockEndpointV2A.setDestLzEndpoint(billionsNetworkTokenB.address, mockEndpointV2B.address)
-        await mockEndpointV2B.setDestLzEndpoint(billionsNetworkTokenAdapter.address, mockEndpointV2A.address)
+        // Setting destination endpoints in the LZEndpoint mock for each MyOFT instance
+        await mockEndpointV2A.setDestLzEndpoint(myOFTB.address, mockEndpointV2B.address)
+        await mockEndpointV2B.setDestLzEndpoint(myOFTAdapter.address, mockEndpointV2A.address)
 
-        // Setting each BillionsNetworkToken instance as a peer of the other in the mock LZEndpoint
-        await billionsNetworkTokenAdapter
-            .connect(ownerA)
-            .setPeer(eidB, ethers.utils.zeroPad(billionsNetworkTokenB.address, 32))
-        await billionsNetworkTokenB
-            .connect(ownerB)
-            .setPeer(eidA, ethers.utils.zeroPad(billionsNetworkTokenAdapter.address, 32))
+        // Setting each MyOFT instance as a peer of the other in the mock LZEndpoint
+        await myOFTAdapter.connect(ownerA).setPeer(eidB, ethers.utils.zeroPad(myOFTB.address, 32))
+        await myOFTB.connect(ownerB).setPeer(eidA, ethers.utils.zeroPad(myOFTAdapter.address, 32))
     })
 
     // A test case to verify token transfer functionality
     it('should send a token from A address to B address via OFTAdapter/OFT', async function () {
-        // Minting an initial amount of tokens to ownerA's address in the BillionsNetworkToken contract
+        // Minting an initial amount of tokens to ownerA's address in the myOFTA contract
         const initialAmount = ethers.utils.parseEther('100')
         await token.mint(ownerA.address, initialAmount)
 
@@ -107,18 +94,18 @@ describe('BillionsNetworkTokenAdapter Test', function () {
         ]
 
         // Fetching the native fee for the token send operation
-        const [nativeFee] = await billionsNetworkTokenAdapter.quoteSend(sendParam, false)
+        const [nativeFee] = await myOFTAdapter.quoteSend(sendParam, false)
 
-        // Approving the native fee to be spent by the billionsNetworkTokenAdapter contract
-        await token.connect(ownerA).approve(billionsNetworkTokenAdapter.address, tokensToSend)
+        // Approving the native fee to be spent by the myOFTA contract
+        await token.connect(ownerA).approve(myOFTAdapter.address, tokensToSend)
 
-        // Executing the send operation from billionsNetworkTokenAdapter contract
-        await billionsNetworkTokenAdapter.send(sendParam, [nativeFee, 0], ownerA.address, { value: nativeFee })
+        // Executing the send operation from myOFTA contract
+        await myOFTAdapter.send(sendParam, [nativeFee, 0], ownerA.address, { value: nativeFee })
 
         // Fetching the final token balances of ownerA and ownerB
         const finalBalanceA = await token.balanceOf(ownerA.address)
-        const finalBalanceAdapter = await token.balanceOf(billionsNetworkTokenAdapter.address)
-        const finalBalanceB = await billionsNetworkTokenB.balanceOf(ownerB.address)
+        const finalBalanceAdapter = await token.balanceOf(myOFTAdapter.address)
+        const finalBalanceB = await myOFTB.balanceOf(ownerB.address)
 
         // Asserting that the final balances are as expected after the send operation
         expect(finalBalanceA).eql(initialAmount.sub(tokensToSend))

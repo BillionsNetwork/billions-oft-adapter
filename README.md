@@ -124,13 +124,13 @@ oftAdapter: {
 Deploy an OFTAdapter to Base Sepolia:
 
 ```bash
-pnpm hardhat lz:deploy --tags BillionsNetworkTokenAdapter --networks base-sepolia
+pnpm hardhat lz:deploy --tags MyOFTAdapter --networks base-sepolia
 ```
 
 Deploy the OFT to Arbitrum Sepolia:
 
 ```bash
-pnpm hardhat lz:deploy --tags BillionsNetworkToken --networks arbitrum-sepolia
+pnpm hardhat lz:deploy --tags MyOFT --networks arbitrum-sepolia
 ```
 
 ## Enable Messaging
@@ -179,7 +179,7 @@ Now that you've gone through a simplified walkthrough, here are what you can do 
 
 Before deploying, ensure the following:
 
-- (required) if you uncommented the testnet mint line in `contracts/BillionsNetworkToken.sol`, ensure you remove this line for production
+- (required) if you uncommented the testnet mint line in `contracts/MyOFT.sol`, ensure you remove this line for production
 - (recommended) you have profiled the gas usage of `lzReceive` on your destination chains
 <!-- TODO: mention https://docs.layerzero.network/v2/developers/evm/technical-reference/integration-checklist#set-security-and-executor-configurations after it has been updated to reference the CLI -->
 
@@ -392,11 +392,11 @@ import { EndpointId } from "@layerzerolabs/lz-definitions";
 
 const arbsepContract = {
   eid: EndpointId.ARBSEP_V2_TESTNET,
-  contractName: "BillionsNetworkToken",
+  contractName: "MyOFT",
 };
 const sepoliaContract = {
   eid: EndpointId.SEPOLIA_V2_TESTNET,
-  contractName: "BillionsNetworkToken",
+  contractName: "MyOFT",
 };
 
 export default {

@@ -23,17 +23,17 @@ import type { OmniPointHardhat } from '@layerzerolabs/toolbox-hardhat'
 
 const ethSepContract: OmniPointHardhat = {
     eid: EndpointId.SEPOLIA_V2_TESTNET,
-    contractName: 'BillionsNetworkTokenAdapter',
+    contractName: 'MyOFTAdapter',
 }
 
 const baseSepContract: OmniPointHardhat = {
     eid: EndpointId.BASESEP_V2_TESTNET,
-    contractName: 'BillionsNetworkToken',
+    contractName: 'MyOFT',
 }
 
 const bscTestContract: OmniPointHardhat = {
     eid: EndpointId.BSC_V2_TESTNET,
-    contractName: 'BillionsNetworkToken',
+    contractName: 'MyOFT',
 }
 
 // To connect all the above chains to each other, we need the following pathways:
