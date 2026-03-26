@@ -21,18 +21,18 @@ import type { OmniPointHardhat } from '@layerzerolabs/toolbox-hardhat'
  *     },
  */
 
-const ethSepContract: OmniPointHardhat = {
-    eid: EndpointId.SEPOLIA_V2_TESTNET,
+const ethContract: OmniPointHardhat = {
+    eid: EndpointId.ETHEREUM_V2_MAINNET,
     contractName: 'BillionsNetworkTokenAdapter',
 }
 
-const baseSepContract: OmniPointHardhat = {
-    eid: EndpointId.BASESEP_V2_TESTNET,
+const baseContract: OmniPointHardhat = {
+    eid: EndpointId.BASE_V2_MAINNET,
     contractName: 'BillionsNetworkToken',
 }
 
-const bscTestContract: OmniPointHardhat = {
-    eid: EndpointId.BSC_V2_TESTNET,
+const bscContract: OmniPointHardhat = {
+    eid: EndpointId.BSC_V2_MAINNET,
     contractName: 'BillionsNetworkToken',
 }
 
@@ -55,22 +55,22 @@ const EVM_ENFORCED_OPTIONS: OAppEnforcedOption[] = [
 // i.e. if you declare A,B there's no need to declare B,A
 const pathways: TwoWayConfig[] = [
     [
-        ethSepContract, // Chain A contract
-        bscTestContract, // Chain B contract
+        ethContract, // Chain A contract
+        bscContract, // Chain B contract
         [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [1, 1], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
-        ethSepContract, // Chain A contract
-        baseSepContract, // Chain B contract
+        ethContract, // Chain A contract
+        baseContract, // Chain B contract
         [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [1, 1], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
-        baseSepContract, // Chain A contract
-        bscTestContract, // Chain B contract
+        baseContract, // Chain A contract
+        bscContract, // Chain B contract
         [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [1, 1], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -81,7 +81,7 @@ export default async function () {
     // Generate the connections config based on the pathways
     const connections = await generateConnectionsConfig(pathways)
     return {
-        contracts: [{ contract: ethSepContract }, { contract: bscTestContract }, { contract: baseSepContract }],
+        contracts: [{ contract: ethContract }, { contract: bscContract }, { contract: baseContract }],
         connections,
     }
 }
