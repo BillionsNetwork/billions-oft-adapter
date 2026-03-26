@@ -55,6 +55,16 @@ const config: HardhatUserConfig = {
         ],
     },
     networks: {
+        'arbitrum-sepolia': {
+            eid: EndpointId.ARBSEP_V2_TESTNET,
+            url: process.env.ARBITRUM_SEPOLIA_RPC_URL,
+            accounts,
+        },
+        'polygon-amoy': {
+            eid: EndpointId.AMOY_V2_TESTNET,
+            url: process.env.POLYGON_AMOY_RPC_URL,
+            accounts,
+        },
         'base-sepolia': {
             eid: EndpointId.BASESEP_V2_TESTNET,
             url: process.env.BASE_SEPOLIA_RPC_URL,
@@ -73,6 +83,16 @@ const config: HardhatUserConfig = {
                 tokenAddress: '0xB1110D231E9DD122b6E944ad73aC5255BA561adB', // Set the token address for the OFT adapter
             },
         },
+        // 'arbitrum-mainnet': {
+        //     eid: EndpointId.ARBITRUM_V2_MAINNET,
+        //     url: process.env.ARBITRUM_MAINNET_RPC_URL,
+        //     accounts,
+        // },
+        // 'polygon-mainnet': {
+        //     eid: EndpointId.POLYGON_V2_MAINNET,
+        //     url: process.env.POLYGON_MAINNET_RPC_URL,
+        //     accounts,
+        // },
         // 'base-mainnet': {
         //     eid: EndpointId.BASE_V2_MAINNET,
         //     url: process.env.BASE_MAINNET_RPC_URL,

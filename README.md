@@ -98,21 +98,8 @@ pnpm compile:forge
 pnpm compile:hardhat
 ```
 
-## Deploy
-
-First, deploy the inner token to (only) **Base Sepolia**.
-
-```bash
-pnpm hardhat lz:deploy --tags MyERC20Mock --networks base-sepolia
-```
-
-The deploy script for **MyERC20Mock** will also mint 10 tokens to the deployer address.
-
-On the `Deployed Contract` line, note the `address` logged (inner token's address) upon successful deployment as you need it for the next step. Else, you can also refer to `./deployments/base-sepolia/MyERC20Mock.json`.
-
-> :information_source: MyERC20Mock will be used as it provides a public mint function which we require for testing. Ensure you do not use this for production.
-
-In the `hardhat.config.ts` file, add the inner token's address to the network you want to deploy the OFTAdapter to:
+## Deploy Testnet
+- In the `hardhat.config.ts` file, add the inner token's address to the network you want to deploy the OFTAdapter to:
 
 ```typescript
 // Replace `0x0` with the address of the ERC20 token you want to adapt to the OFT functionality.
@@ -120,30 +107,40 @@ oftAdapter: {
     tokenAddress: '<INNER_TOKEN_ADDRESS>',
 }
 ```
-
-Deploy an OFTAdapter to Base Sepolia:
-
-```bash
-pnpm hardhat lz:deploy --tags MyOFTAdapter --networks base-sepolia
-```
-
-Deploy the OFT to Arbitrum Sepolia:
+- Uncomment the networks that you don't want to deploy.
+- Update `layerzero.testnet.config.ts` with desired networks to deploy and wire.
+- Deploy OFCAdapter and OFC contracts in the different networks
 
 ```bash
-pnpm hardhat lz:deploy --tags MyOFT --networks arbitrum-sepolia
-```
-
-## Enable Messaging
-
-The OFT standard builds on top of the OApp standard, which enables generic message-passing between chains. After deploying the OFT on the respective chains, you enable messaging by running the [wiring](https://docs.layerzero.network/v2/concepts/glossary#wire--wiring) task.
-
-Run the wiring task:
+pnpm run deploy
+``` 
+- After deploying the OFT on the respective chains, you enable messaging by running the wiring
 
 ```bash
-pnpm hardhat lz:oapp:wire --oapp-config layerzero.config.ts
+pnpm run wire:testnet
 ```
 
-Submit all the transactions to complete wiring. After all transactions confirm, your OApps are wired and can send messages to each other.
+## Deploy Mainnet
+- In the `hardhat.config.ts` file, add the inner token's address to the network you want to deploy the OFTAdapter to:
+
+```typescript
+// Replace `0x0` with the address of the ERC20 token you want to adapt to the OFT functionality.
+oftAdapter: {
+    tokenAddress: '<INNER_TOKEN_ADDRESS>',
+}
+```
+- Uncomment the networks that you don't want to deploy.
+- Update `layerzero.mainnet.config.ts` with desired networks to deploy and wire adjusting number of confirmations for every chain.
+- Deploy OFCAdapter and OFC contracts in the different networks
+
+```bash
+pnpm run deploy
+``` 
+- After deploying the OFT on the respective chains, you enable messaging by running the wiring
+
+```bash
+pnpm run wire:mainnet
+```
 
 ## Sending OFTs
 
@@ -152,7 +149,7 @@ With your OFTs wired, you can now send them cross chain.
 Send 1 OFT from **Base Sepolia** to **Arbitrum Sepolia**:
 
 ```bash
-pnpm hardhat lz:oft:send --src-eid 40245 --dst-eid 40231 --amount 1 --to <EVM_ADDRESS>
+pnpm hardhat lz:oft:send --src-eid 40245 --dst-eid 40231 --amount 1 --to <EVM_ADDRESS> --oapp-config layerzero.testnet.config.ts
 ```
 
 > :information_source: `40245` and `40231` are the Endpoint IDs of Base Sepolia and Arbitrum Sepolia respectively. View the list of chains and their Endpoint IDs on the [Deployed Endpoints](https://docs.layerzero.network/v2/deployments/deployed-contracts) page.
