@@ -14,7 +14,10 @@
     "lint:sol": "solhint 'contracts/**/*.sol'",
     "test": "$npm_execpath run test:forge && $npm_execpath run test:hardhat",
     "test:forge": "forge test",
-    "test:hardhat": "hardhat test"
+    "test:hardhat": "hardhat test",
+    "deploy": "hardhat lz:deploy",
+    "wire:testnet": "hardhat lz:oapp:wire --oapp-config layerzero.testnet.config.ts",
+    "wire:mainnet": "hardhat lz:oapp:wire --oapp-config layerzero.mainnet.config.ts"
   },
   "resolutions": {
     "ethers": "^5.7.2",

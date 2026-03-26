@@ -60,7 +60,7 @@ const config: HardhatUserConfig = {
             url: process.env.BASE_SEPOLIA_RPC_URL,
             accounts,
         },
-        'bsc-testnet': {
+        'bnb-testnet': {
             eid: EndpointId.BSC_V2_TESTNET,
             url: process.env.BNB_TESTNET_RPC_URL,
             accounts,
@@ -73,6 +73,24 @@ const config: HardhatUserConfig = {
                 tokenAddress: '0xB1110D231E9DD122b6E944ad73aC5255BA561adB', // Set the token address for the OFT adapter
             },
         },
+        // 'base-mainnet': {
+        //     eid: EndpointId.BASE_V2_MAINNET,
+        //     url: process.env.BASE_MAINNET_RPC_URL,
+        //     accounts,
+        // },
+        // 'bnb-mainnet': {
+        //     eid: EndpointId.BSC_V2_MAINNET,
+        //     url: process.env.BNB_MAINNET_RPC_URL,
+        //     accounts,
+        // },
+        // 'ethereum-mainnet': {
+        //     eid: EndpointId.ETHEREUM_V2_MAINNET,
+        //     url: process.env.ETHEREUM_MAINNET_RPC_URL,
+        //     accounts,
+        //     oftAdapter: {
+        //         tokenAddress: '0xB1110D231E9DD122b6E944ad73aC5255BA561adB', // Set the token address for the OFT adapter
+        //     },
+        // },
         hardhat: {
             // Need this for testing because TestHelperOz5.sol is exceeding the compiled contract size limit
             allowUnlimitedContractSize: true,
