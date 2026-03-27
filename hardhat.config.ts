@@ -55,6 +55,11 @@ const config: HardhatUserConfig = {
         ],
     },
     networks: {
+        'optimism-sepolia': {
+            eid: EndpointId.OPTSEP_V2_TESTNET,
+            url: process.env.OPTIMISM_SEPOLIA_RPC_URL,
+            accounts,
+        },
         'arbitrum-sepolia': {
             eid: EndpointId.ARBSEP_V2_TESTNET,
             url: process.env.ARBITRUM_SEPOLIA_RPC_URL,
@@ -83,6 +88,11 @@ const config: HardhatUserConfig = {
                 tokenAddress: '0xB1110D231E9DD122b6E944ad73aC5255BA561adB', // Set the token address for the OFT adapter
             },
         },
+        // 'optimism-mainnet': {
+        //     eid: EndpointId.OPTIMISM_V2_MAINNET,
+        //     url: process.env.OPTIMISM_MAINNET_RPC_URL,
+        //     accounts,
+        // },
         // 'arbitrum-mainnet': {
         //     eid: EndpointId.ARBITRUM_V2_MAINNET,
         //     url: process.env.ARBITRUM_MAINNET_RPC_URL,
