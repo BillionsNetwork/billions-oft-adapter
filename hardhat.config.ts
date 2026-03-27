@@ -5,10 +5,13 @@
 // - Fill in the environment variables
 import 'dotenv/config'
 
+import '@openzeppelin/hardhat-upgrades'
 import 'hardhat-deploy'
+import 'hardhat-deploy-ethers'
 import 'hardhat-contract-sizer'
 import '@nomiclabs/hardhat-ethers'
 import '@layerzerolabs/toolbox-hardhat'
+
 import { HardhatUserConfig, HttpNetworkAccountsUserConfig } from 'hardhat/types'
 
 import { EndpointId } from '@layerzerolabs/lz-definitions'
