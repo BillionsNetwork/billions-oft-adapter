@@ -69,12 +69,14 @@ Throughout this walkthrough, helper tasks will be used. For the full list of ava
 - Copy `.env.example` into a new `.env`
 - Set up your deployer address/account via the `.env`
 
-  - You can specify either `MNEMONIC` or `PRIVATE_KEY`:
+  - You can specify either `MNEMONIC`, `PRIVATE_KEY` or `LEDGER_ACCOUNT:
 
     ```
     MNEMONIC="test test test test test test test test test test test junk"
     or...
     PRIVATE_KEY="0xabc...def"
+    or...
+    LEDGER_ACOUNT="0x..."
     ```
 
 - Fund this deployer address/account with the native tokens of the chains you want to deploy to. This example by default will deploy to the following chains' testnets: **Base Sepolia** and **Arbitrum Sepolia**.
