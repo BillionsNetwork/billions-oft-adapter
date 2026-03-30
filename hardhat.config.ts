@@ -11,8 +11,9 @@ import 'hardhat-deploy-ethers'
 import 'hardhat-contract-sizer'
 import '@nomiclabs/hardhat-ethers'
 import '@layerzerolabs/toolbox-hardhat'
+import '@nomicfoundation/hardhat-ledger'
 
-import { HardhatUserConfig, HttpNetworkAccountsUserConfig } from 'hardhat/types'
+import { HardhatUserConfig } from 'hardhat/types'
 
 import { EndpointId } from '@layerzerolabs/lz-definitions'
 
@@ -23,16 +24,11 @@ import './tasks/sendOFT'
 //
 // If you prefer using a mnemonic, set a MNEMONIC environment variable
 // to a valid mnemonic
-const MNEMONIC = process.env.MNEMONIC
+const PRIVATE_KEY = process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : undefined
+const MNEMONIC = process.env.MNEMONIC ? { mnemonic: process.env.MNEMONIC } : undefined
+const LEDGER_ACCOUNT = process.env.LEDGER_ACCOUNT ? [process.env.LEDGER_ACCOUNT] : undefined
 
-// If you prefer to be authenticated using a private key, set a PRIVATE_KEY environment variable
-const PRIVATE_KEY = process.env.PRIVATE_KEY
-
-const accounts: HttpNetworkAccountsUserConfig | undefined = MNEMONIC
-    ? { mnemonic: MNEMONIC }
-    : PRIVATE_KEY
-      ? [PRIVATE_KEY]
-      : undefined
+const accounts = LEDGER_ACCOUNT ? { ledgerAccounts: LEDGER_ACCOUNT } : { accounts: PRIVATE_KEY || MNEMONIC }
 
 if (accounts == null) {
     console.warn(
@@ -61,32 +57,32 @@ const config: HardhatUserConfig = {
         'optimism-sepolia': {
             eid: EndpointId.OPTSEP_V2_TESTNET,
             url: process.env.OPTIMISM_SEPOLIA_RPC_URL,
-            accounts,
+            ...accounts,
         },
         'arbitrum-sepolia': {
             eid: EndpointId.ARBSEP_V2_TESTNET,
             url: process.env.ARBITRUM_SEPOLIA_RPC_URL,
-            accounts,
+            ...accounts,
         },
         'polygon-amoy': {
             eid: EndpointId.AMOY_V2_TESTNET,
             url: process.env.POLYGON_AMOY_RPC_URL,
-            accounts,
+            ...accounts,
         },
         'base-sepolia': {
             eid: EndpointId.BASESEP_V2_TESTNET,
             url: process.env.BASE_SEPOLIA_RPC_URL,
-            accounts,
+            ...accounts,
         },
         'bnb-testnet': {
             eid: EndpointId.BSC_V2_TESTNET,
             url: process.env.BNB_TESTNET_RPC_URL,
-            accounts,
+            ...accounts,
         },
         'ethereum-sepolia': {
             eid: EndpointId.SEPOLIA_V2_TESTNET,
             url: process.env.ETHEREUM_SEPOLIA_RPC_URL,
-            accounts,
+            ...accounts,
             oftAdapter: {
                 tokenAddress: '0xB1110D231E9DD122b6E944ad73aC5255BA561adB', // Set the token address for the OFT adapter
             },
@@ -94,32 +90,32 @@ const config: HardhatUserConfig = {
         // 'optimism-mainnet': {
         //     eid: EndpointId.OPTIMISM_V2_MAINNET,
         //     url: process.env.OPTIMISM_MAINNET_RPC_URL,
-        //     accounts,
+        //     ...accounts,
         // },
         // 'arbitrum-mainnet': {
         //     eid: EndpointId.ARBITRUM_V2_MAINNET,
         //     url: process.env.ARBITRUM_MAINNET_RPC_URL,
-        //     accounts,
+        //     ...accounts,
         // },
         // 'polygon-mainnet': {
         //     eid: EndpointId.POLYGON_V2_MAINNET,
         //     url: process.env.POLYGON_MAINNET_RPC_URL,
-        //     accounts,
+        //     ...accounts,
         // },
         // 'base-mainnet': {
         //     eid: EndpointId.BASE_V2_MAINNET,
         //     url: process.env.BASE_MAINNET_RPC_URL,
-        //     accounts,
+        //     ...accounts,
         // },
         // 'bnb-mainnet': {
         //     eid: EndpointId.BSC_V2_MAINNET,
         //     url: process.env.BNB_MAINNET_RPC_URL,
-        //     accounts,
+        //     ...accounts,
         // },
         // 'ethereum-mainnet': {
         //     eid: EndpointId.ETHEREUM_V2_MAINNET,
         //     url: process.env.ETHEREUM_MAINNET_RPC_URL,
-        //     accounts,
+        //     ...accounts,
         //     oftAdapter: {
         //         tokenAddress: '0xB1110D231E9DD122b6E944ad73aC5255BA561adB', // Set the token address for the OFT adapter
         //     },
