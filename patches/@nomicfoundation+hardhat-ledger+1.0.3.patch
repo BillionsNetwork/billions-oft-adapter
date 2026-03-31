@@ -1,0 +1,35 @@
+diff --git a/node_modules/@nomicfoundation/hardhat-ledger/dist/src/provider.js b/node_modules/@nomicfoundation/hardhat-ledger/dist/src/provider.js
+index caf192d..8b909a9 100644
+--- a/node_modules/@nomicfoundation/hardhat-ledger/dist/src/provider.js
++++ b/node_modules/@nomicfoundation/hardhat-ledger/dist/src/provider.js
+@@ -241,17 +241,23 @@ class LedgerProvider extends chainId_1.ProviderWrapperWithChainId {
+         if (txRequest.data !== undefined) {
+             baseTx.data = (0, utils_1.toHex)(txRequest.data);
+         }
+-        const txToSign = ethers_1.ethers.Transaction.from(baseTx).unsignedSerialized.substring(2);
++        baseTx.gasLimit = ethers_1.BigNumber.from(baseTx.gasLimit).toHexString(); 
++        baseTx.maxFeePerGas = ethers_1.ethers.BigNumber.from(baseTx.maxFeePerGas ?? 0).toHexString();
++        baseTx.maxPriorityFeePerGas = ethers_1.ethers.BigNumber.from(baseTx.maxPriorityFeePerGas ?? 0).toHexString();
++        baseTx.type = 2;
++
++        const txToSign = ethers_1.ethers.utils.serializeTransaction(baseTx).substring(2); // Remove '0x' prefix
++
+         const resolution = await hw_app_eth_1.ledgerService.resolveTransaction(txToSign, {}, {});
+         const signature = await this._withConfirmation(() => this.eth.signTransaction(path, txToSign, resolution));
+-        const rawTransaction = ethers_1.ethers.Transaction.from({
+-            ...baseTx,
+-            signature: {
+-                v: (0, utils_1.toHex)(signature.v),
++                
++        const rawTransaction = ethers_1.ethers.utils.serializeTransaction(
++             baseTx, {
++                v: Number(signature.v),
+                 r: (0, utils_1.toHex)(signature.r),
+                 s: (0, utils_1.toHex)(signature.s),
+-            },
+-        }).serialized;
++            });
++
+         return this._wrappedProvider.request({
+             method: "eth_sendRawTransaction",
+             params: [rawTransaction],
