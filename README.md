@@ -69,7 +69,7 @@ Throughout this walkthrough, helper tasks will be used. For the full list of ava
 - Copy `.env.example` into a new `.env`
 - Set up your deployer address/account via the `.env`
 
-  - You can specify either `MNEMONIC`, `PRIVATE_KEY` or `LEDGER_ACCOUNT:
+  - You can specify either `MNEMONIC`, `PRIVATE_KEY` or `LEDGER_ACCOUNT`:
 
     ```
     MNEMONIC="test test test test test test test test test test test junk"

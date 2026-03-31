@@ -72,106 +72,162 @@ const pathways: TwoWayConfig[] = [
     [
         ethSepContract, // Chain A contract
         bscTestContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [
+            ['LayerZero Labs', 'Google'],
+            [['Nethermind', 'Horizen'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
+
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
         ethSepContract, // Chain A contract
         baseSepContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [
+            ['LayerZero Labs', 'Horizen'],
+            [['Nethermind'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
+
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
         ethSepContract, // Chain A contract
         polAmoyContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [
+            ['LayerZero Labs', 'Citrea'],
+            [['Frax'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
+
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
         ethSepContract, // Chain A contract
         arbSepContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [
+            ['LayerZero Labs', 'Horizen'],
+            [['Nethermind'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
+
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
         ethSepContract, // Chain A contract
         optSepContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [
+            ['LayerZero Labs', 'Citrea'],
+            [['Frax'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
+
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
         baseSepContract, // Chain A contract
         bscTestContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [
+            ['LayerZero Labs', 'BitGo'],
+            [['Nethermind', 'Horizen'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
+
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
         baseSepContract, // Chain A contract
         polAmoyContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [['LayerZero Labs'], [['BitGo'], 1]], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
+
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
         baseSepContract, // Chain A contract
         arbSepContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [
+            ['LayerZero Labs', 'BitGo'],
+            [['Nethermind', 'Horizen'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
+
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
         baseSepContract, // Chain A contract
         optSepContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [
+            ['LayerZero Labs', 'BitGo'],
+            [['Nethermind', 'Horizen'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
+
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
         bscTestContract, // Chain A contract
         polAmoyContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [
+            ['LayerZero Labs', 'BitGo'],
+            [['Frax'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
+
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
         bscTestContract, // Chain A contract
         arbSepContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [
+            ['LayerZero Labs', 'BitGo'],
+            [['Nethermind', 'Horizen'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
+
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
         bscTestContract, // Chain A contract
         optSepContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [
+            ['LayerZero Labs', 'BitGo'],
+            [['Nethermind', 'Horizen'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
+
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
         polAmoyContract, // Chain A contract
         arbSepContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [
+            ['LayerZero Labs', 'BitGo'],
+            [['Frax'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
+
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
         polAmoyContract, // Chain A contract
         optSepContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [
+            ['LayerZero Labs', 'BitGo'],
+            [['Frax'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
+
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
         arbSepContract, // Chain A contract
         optSepContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
+        [
+            ['LayerZero Labs', 'BitGo'],
+            [['Nethermind', 'Horizen'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [5, 5], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
 ]

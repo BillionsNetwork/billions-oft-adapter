@@ -117,7 +117,7 @@ const config: HardhatUserConfig = {
         //     url: process.env.ETHEREUM_MAINNET_RPC_URL,
         //     ...accounts,
         //     oftAdapter: {
-        //         tokenAddress: '0xB1110D231E9DD122b6E944ad73aC5255BA561adB', // Set the token address for the OFT adapter
+        //         tokenAddress: '0xb1110919016846972056AB995054D65560D5f05E', // Set the token address for the OFT adapter
         //     },
         // },
         hardhat: {
