@@ -54,72 +54,72 @@ const config: HardhatUserConfig = {
         ],
     },
     networks: {
-        'optimism-sepolia': {
-            eid: EndpointId.OPTSEP_V2_TESTNET,
-            url: process.env.OPTIMISM_SEPOLIA_RPC_URL,
-            ...accounts,
-        },
-        'arbitrum-sepolia': {
-            eid: EndpointId.ARBSEP_V2_TESTNET,
-            url: process.env.ARBITRUM_SEPOLIA_RPC_URL,
-            ...accounts,
-        },
-        'polygon-amoy': {
-            eid: EndpointId.AMOY_V2_TESTNET,
-            url: process.env.POLYGON_AMOY_RPC_URL,
-            ...accounts,
-        },
-        'base-sepolia': {
-            eid: EndpointId.BASESEP_V2_TESTNET,
-            url: process.env.BASE_SEPOLIA_RPC_URL,
-            ...accounts,
-        },
-        'bnb-testnet': {
-            eid: EndpointId.BSC_V2_TESTNET,
-            url: process.env.BNB_TESTNET_RPC_URL,
-            ...accounts,
-        },
-        'ethereum-sepolia': {
-            eid: EndpointId.SEPOLIA_V2_TESTNET,
-            url: process.env.ETHEREUM_SEPOLIA_RPC_URL,
-            ...accounts,
-            oftAdapter: {
-                tokenAddress: '0xB1110D231E9DD122b6E944ad73aC5255BA561adB', // Set the token address for the OFT adapter
-            },
-        },
-        // 'optimism-mainnet': {
-        //     eid: EndpointId.OPTIMISM_V2_MAINNET,
-        //     url: process.env.OPTIMISM_MAINNET_RPC_URL,
+        // 'optimism-sepolia': {
+        //     eid: EndpointId.OPTSEP_V2_TESTNET,
+        //     url: process.env.OPTIMISM_SEPOLIA_RPC_URL,
         //     ...accounts,
         // },
-        // 'arbitrum-mainnet': {
-        //     eid: EndpointId.ARBITRUM_V2_MAINNET,
-        //     url: process.env.ARBITRUM_MAINNET_RPC_URL,
+        // 'arbitrum-sepolia': {
+        //     eid: EndpointId.ARBSEP_V2_TESTNET,
+        //     url: process.env.ARBITRUM_SEPOLIA_RPC_URL,
         //     ...accounts,
         // },
-        // 'polygon-mainnet': {
-        //     eid: EndpointId.POLYGON_V2_MAINNET,
-        //     url: process.env.POLYGON_MAINNET_RPC_URL,
+        // 'polygon-amoy': {
+        //     eid: EndpointId.AMOY_V2_TESTNET,
+        //     url: process.env.POLYGON_AMOY_RPC_URL,
         //     ...accounts,
         // },
-        // 'base-mainnet': {
-        //     eid: EndpointId.BASE_V2_MAINNET,
-        //     url: process.env.BASE_MAINNET_RPC_URL,
+        // 'base-sepolia': {
+        //     eid: EndpointId.BASESEP_V2_TESTNET,
+        //     url: process.env.BASE_SEPOLIA_RPC_URL,
         //     ...accounts,
         // },
-        // 'bnb-mainnet': {
-        //     eid: EndpointId.BSC_V2_MAINNET,
-        //     url: process.env.BNB_MAINNET_RPC_URL,
+        // 'bnb-testnet': {
+        //     eid: EndpointId.BSC_V2_TESTNET,
+        //     url: process.env.BNB_TESTNET_RPC_URL,
         //     ...accounts,
         // },
-        // 'ethereum-mainnet': {
-        //     eid: EndpointId.ETHEREUM_V2_MAINNET,
-        //     url: process.env.ETHEREUM_MAINNET_RPC_URL,
+        // 'ethereum-sepolia': {
+        //     eid: EndpointId.SEPOLIA_V2_TESTNET,
+        //     url: process.env.ETHEREUM_SEPOLIA_RPC_URL,
         //     ...accounts,
         //     oftAdapter: {
         //         tokenAddress: '0xB1110D231E9DD122b6E944ad73aC5255BA561adB', // Set the token address for the OFT adapter
         //     },
         // },
+        'optimism-mainnet': {
+            eid: EndpointId.OPTIMISM_V2_MAINNET,
+            url: process.env.OPTIMISM_MAINNET_RPC_URL,
+            ...accounts,
+        },
+        'arbitrum-mainnet': {
+            eid: EndpointId.ARBITRUM_V2_MAINNET,
+            url: process.env.ARBITRUM_MAINNET_RPC_URL,
+            ...accounts,
+        },
+        'polygon-mainnet': {
+            eid: EndpointId.POLYGON_V2_MAINNET,
+            url: process.env.POLYGON_MAINNET_RPC_URL,
+            ...accounts,
+        },
+        'base-mainnet': {
+            eid: EndpointId.BASE_V2_MAINNET,
+            url: process.env.BASE_MAINNET_RPC_URL,
+            ...accounts,
+        },
+        'bnb-mainnet': {
+            eid: EndpointId.BSC_V2_MAINNET,
+            url: process.env.BNB_MAINNET_RPC_URL,
+            ...accounts,
+        },
+        'ethereum-mainnet': {
+            eid: EndpointId.ETHEREUM_V2_MAINNET,
+            url: process.env.ETHEREUM_MAINNET_RPC_URL,
+            ...accounts,
+            oftAdapter: {
+                tokenAddress: '0xb1110919016846972056AB995054D65560D5f05E', // Set the token address for the OFT adapter
+            },
+        },
         hardhat: {
             // Need this for testing because TestHelperOz5.sol is exceeding the compiled contract size limit
             allowUnlimitedContractSize: true,
