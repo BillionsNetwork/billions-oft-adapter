@@ -125,6 +125,120 @@ const config: HardhatUserConfig = {
             allowUnlimitedContractSize: true,
         },
     },
+    etherscan: {
+        apiKey: {
+            'ethereum-sepolia': process.env.ETHERSCAN_API_KEY || '',
+            'ethereum-mainnet': process.env.ETHERSCAN_API_KEY || '',
+            'optimism-sepolia': process.env.ETHERSCAN_API_KEY || '',
+            'optimism-mainnet': process.env.ETHERSCAN_API_KEY || '',
+            'arbitrum-sepolia': process.env.ETHERSCAN_API_KEY || '',
+            'arbitrum-mainnet': process.env.ETHERSCAN_API_KEY || '',
+            'base-sepolia': process.env.ETHERSCAN_API_KEY || '',
+            'base-mainnet': process.env.ETHERSCAN_API_KEY || '',
+            'polygon-amoy': process.env.ETHERSCAN_API_KEY || '',
+            'polygon-mainnet': process.env.ETHERSCAN_API_KEY || '',
+            'bnb-testnet': process.env.ETHERSCAN_API_KEY || '',
+            'bnb-mainnet': process.env.ETHERSCAN_API_KEY || '',
+        },
+        customChains: [
+            {
+                network: 'ethereum-sepolia',
+                chainId: 11155111,
+                urls: {
+                    apiURL: 'https://api.etherscan.io/v2/api?chainid=11155111',
+                    browserURL: 'https://sepolia.etherscan.io',
+                },
+            },
+            {
+                network: 'ethereum-mainnet',
+                chainId: 1,
+                urls: {
+                    apiURL: 'https://api.etherscan.io/v2/api?chainid=1',
+                    browserURL: 'https://etherscan.io',
+                },
+            },
+            {
+                network: 'optimism-sepolia',
+                chainId: 11155420,
+                urls: {
+                    apiURL: 'https://api.etherscan.io/v2/api?chainid=11155420',
+                    browserURL: 'https://sepolia.etherscan.io',
+                },
+            },
+            {
+                network: 'optimism-mainnet',
+                chainId: 10,
+                urls: {
+                    apiURL: 'https://api.etherscan.io/v2/api?chainid=10',
+                    browserURL: 'https://optimistic.etherscan.io',
+                },
+            },
+            {
+                network: 'arbitrum-sepolia',
+                chainId: 421614,
+                urls: {
+                    apiURL: 'https://api.etherscan.io/v2/api?chainid=421614',
+                    browserURL: 'https://sepolia.arbiscan.io',
+                },
+            },
+            {
+                network: 'arbitrum-mainnet',
+                chainId: 42161,
+                urls: {
+                    apiURL: 'https://api.etherscan.io/v2/api?chainid=42161',
+                    browserURL: 'https://arbiscan.io',
+                },
+            },
+            {
+                network: 'base-sepolia',
+                chainId: 84532,
+                urls: {
+                    apiURL: 'https://api.etherscan.io/v2/api?chainid=84532',
+                    browserURL: 'https://sepolia.basescan.org',
+                },
+            },
+            {
+                network: 'base-mainnet',
+                chainId: 8453,
+                urls: {
+                    apiURL: 'https://api.etherscan.io/v2/api?chainid=8453',
+                    browserURL: 'https://basescan.org',
+                },
+            },
+            {
+                network: 'bnb-testnet',
+                chainId: 97,
+                urls: {
+                    apiURL: 'https://api.etherscan.io/v2/api?chainid=97',
+                    browserURL: 'https://testnet.bscscan.com',
+                },
+            },
+            {
+                network: 'bnb-mainnet',
+                chainId: 56,
+                urls: {
+                    apiURL: 'https://api.etherscan.io/v2/api?chainid=56',
+                    browserURL: 'https://bscscan.com',
+                },
+            },
+            {
+                network: 'polygon-amoy',
+                chainId: 80002,
+                urls: {
+                    apiURL: 'https://api.etherscan.io/v2/api?chainid=80002',
+                    browserURL: 'https://amoy.polygonscan.com',
+                },
+            },
+            {
+                network: 'polygon-mainnet',
+                chainId: 137,
+                urls: {
+                    apiURL: 'https://api.etherscan.io/v2/api?chainid=137',
+                    browserURL: 'https://polygonscan.com',
+                },
+            },
+        ],
+    },
     namedAccounts: {
         deployer: {
             default: 0, // wallet address of index[0], of the mnemonic in .env

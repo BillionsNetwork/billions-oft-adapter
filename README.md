@@ -144,6 +144,17 @@ pnpm run deploy
 pnpm run wire:mainnet
 ```
 
+## Verify Deployments
+To verify deployments you can execute script to verify for the desired network
+```bash
+npx hardhat run verify/verify.ts --network <network>
+```
+Example for Ethereum Sepolia
+```bash
+npx hardhat run verify/verify.ts --network ethereum-sepolia
+```
+
+
 ## Sending OFTs
 
 With your OFTs wired, you can now send them cross chain.
