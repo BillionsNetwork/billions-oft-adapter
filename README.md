@@ -144,6 +144,36 @@ pnpm run deploy
 pnpm run wire:mainnet
 ```
 
+## Send Wiring Transactions with Ledger
+
+If you already have a generated `wiring-txns.json` manifest and want to submit those transactions manually with a Ledger-backed signer, use the helper task and wrapper script added in this repository.
+
+- Ensure your `.env` contains `LEDGER_ACCOUNT="0x..."`
+- Optional: override Ledger timeouts in `.env` with `LEDGER_OPEN_TIMEOUT=20000` and `LEDGER_CONNECTION_TIMEOUT=20000`
+- Open the Ethereum app on the Ledger device
+- Fund the Ledger address on every destination chain you plan to submit to
+
+Preview all transactions without broadcasting:
+
+```bash
+pnpm wire:ledger:preview
+```
+
+Broadcast all transactions across the configured mainnets:
+
+```bash
+pnpm wire:ledger:send
+```
+
+Target a single network or a subset of the manifest:
+
+```bash
+bash ./scripts/send-wiring-ledger.sh --network ethereum-mainnet --execute
+pnpm hardhat lz:wiring:send --network ethereum-mainnet --omni-address 0x1a44076050125825900e736c501f859c50fE728c --count 2
+```
+
+The task defaults to a dry run, prints the selected transactions and gas estimates, and only broadcasts when `--execute` is supplied.
+
 ## Verify Deployments
 To verify deployments you can execute script to verify for the desired network
 ```bash

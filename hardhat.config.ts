@@ -19,6 +19,7 @@ import { EndpointId } from '@layerzerolabs/lz-definitions'
 
 import './type-extensions'
 import './tasks/sendOFT'
+import './tasks/sendWiring'
 
 // Set your preferred authentication method
 //
@@ -28,7 +29,35 @@ const PRIVATE_KEY = process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : undefi
 const MNEMONIC = process.env.MNEMONIC ? { mnemonic: process.env.MNEMONIC } : undefined
 const LEDGER_ACCOUNT = process.env.LEDGER_ACCOUNT ? [process.env.LEDGER_ACCOUNT] : undefined
 
-const accounts = LEDGER_ACCOUNT ? { ledgerAccounts: LEDGER_ACCOUNT } : { accounts: PRIVATE_KEY || MNEMONIC }
+function getLedgerTimeout(envVarName: 'LEDGER_OPEN_TIMEOUT' | 'LEDGER_CONNECTION_TIMEOUT', fallbackMs: number): number {
+    const rawValue = process.env[envVarName]
+
+    if (rawValue == null) {
+        return fallbackMs
+    }
+
+    const parsedValue = Number(rawValue)
+
+    if (!Number.isFinite(parsedValue) || parsedValue < 0) {
+        throw new Error(`${envVarName} must be a non-negative number. Received: ${rawValue}`)
+    }
+
+    return parsedValue
+}
+
+const LEDGER_OPEN_TIMEOUT = getLedgerTimeout('LEDGER_OPEN_TIMEOUT', 20_000)
+const LEDGER_CONNECTION_TIMEOUT = getLedgerTimeout('LEDGER_CONNECTION_TIMEOUT', 20_000)
+const ledgerOptions = {
+    openTimeout: LEDGER_OPEN_TIMEOUT,
+    connectionTimeout: LEDGER_CONNECTION_TIMEOUT,
+} as unknown as { derivationFunction?: (accountNumber: number) => string }
+
+const accounts = LEDGER_ACCOUNT
+    ? {
+          ledgerAccounts: LEDGER_ACCOUNT,
+          ledgerOptions,
+      }
+    : { accounts: PRIVATE_KEY || MNEMONIC }
 
 if (accounts == null) {
     console.warn(
