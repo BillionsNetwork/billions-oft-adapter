@@ -18,6 +18,8 @@
     "deploy": "hardhat lz:deploy",
     "wire:testnet": "hardhat lz:oapp:wire --oapp-config layerzero.testnet.config.ts",
     "wire:mainnet": "hardhat lz:oapp:wire --oapp-config layerzero.mainnet.config.ts",
+    "wire:ledger:preview": "bash ./scripts/send-wiring-ledger.sh",
+    "wire:ledger:send": "bash ./scripts/send-wiring-ledger.sh --execute",
     "postinstall": "patch-package"
   },
   "resolutions": {

@@ -1,3 +1,31 @@
+diff --git a/node_modules/@nomicfoundation/hardhat-ledger/dist/src/index.js b/node_modules/@nomicfoundation/hardhat-ledger/dist/src/index.js
+index 190dba0..388bc38 100644
+--- a/node_modules/@nomicfoundation/hardhat-ledger/dist/src/index.js
++++ b/node_modules/@nomicfoundation/hardhat-ledger/dist/src/index.js
+@@ -34,6 +34,8 @@ __exportStar(require("./errors"), exports);
+     for (const networkName of Object.keys(config.networks)) {
+         config.networks[networkName].ledgerAccounts =
+             userConfig.networks?.[networkName]?.ledgerAccounts ?? [];
++        config.networks[networkName].ledgerOptions =
++            userConfig.networks?.[networkName]?.ledgerOptions;
+     }
+ });
+ (0, config_1.extendProvider)(async (provider, config, network) => {
+diff --git a/node_modules/@nomicfoundation/hardhat-ledger/dist/src/internal/create-ledger-provider.js b/node_modules/@nomicfoundation/hardhat-ledger/dist/src/internal/create-ledger-provider.js
+index 00cc192..2892190 100644
+--- a/node_modules/@nomicfoundation/hardhat-ledger/dist/src/internal/create-ledger-provider.js
++++ b/node_modules/@nomicfoundation/hardhat-ledger/dist/src/internal/create-ledger-provider.js
+@@ -6,7 +6,9 @@ const with_spinners_1 = require("./with-spinners");
+ function createLedgerProvider(provider, networkConfig) {
+     const accounts = networkConfig.ledgerAccounts;
+     const derivationFunction = networkConfig.ledgerOptions?.derivationFunction;
+-    const ledgerProvider = new provider_1.LedgerProvider({ accounts, derivationFunction }, provider);
++    const openTimeout = networkConfig.ledgerOptions?.openTimeout;
++    const connectionTimeout = networkConfig.ledgerOptions?.connectionTimeout;
++    const ledgerProvider = new provider_1.LedgerProvider({ accounts, derivationFunction, openTimeout, connectionTimeout }, provider);
+     return (0, with_spinners_1.withSpinners)(ledgerProvider);
+ }
+ exports.createLedgerProvider = createLedgerProvider;
 diff --git a/node_modules/@nomicfoundation/hardhat-ledger/dist/src/provider.js b/node_modules/@nomicfoundation/hardhat-ledger/dist/src/provider.js
 index caf192d..8b909a9 100644
 --- a/node_modules/@nomicfoundation/hardhat-ledger/dist/src/provider.js
@@ -33,3 +61,40 @@ index caf192d..8b909a9 100644
          return this._wrappedProvider.request({
              method: "eth_sendRawTransaction",
              params: [rawTransaction],
+diff --git a/node_modules/@nomicfoundation/hardhat-ledger/dist/src/type-extensions.d.ts b/node_modules/@nomicfoundation/hardhat-ledger/dist/src/type-extensions.d.ts
+index 8dfd0af..b151ce1 100644
+--- a/node_modules/@nomicfoundation/hardhat-ledger/dist/src/type-extensions.d.ts
++++ b/node_modules/@nomicfoundation/hardhat-ledger/dist/src/type-extensions.d.ts
+@@ -4,24 +4,32 @@ declare module "hardhat/types/config" {
+         ledgerAccounts?: string[];
+         ledgerOptions?: {
+             derivationFunction?: (accountNumber: number) => string;
++            openTimeout?: number;
++            connectionTimeout?: number;
+         };
+     }
+     interface HardhatNetworkConfig {
+         ledgerAccounts: string[];
+         ledgerOptions?: {
+             derivationFunction?: (accountNumber: number) => string;
++            openTimeout?: number;
++            connectionTimeout?: number;
+         };
+     }
+     interface HttpNetworkUserConfig {
+         ledgerAccounts?: string[];
+         ledgerOptions?: {
+             derivationFunction?: (accountNumber: number) => string;
++            openTimeout?: number;
++            connectionTimeout?: number;
+         };
+     }
+     interface HttpNetworkConfig {
+         ledgerAccounts: string[];
+         ledgerOptions?: {
+             derivationFunction?: (accountNumber: number) => string;
++            openTimeout?: number;
++            connectionTimeout?: number;
+         };
+     }
+ }
