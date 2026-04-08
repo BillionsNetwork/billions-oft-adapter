@@ -14,6 +14,7 @@ Project for converting existing Billions Network Token into a cross-chain token 
 - [Deploy](#deploy)
 - [Enable Messaging](#enable-messaging)
 - [Sending OFTs](#sending-ofts)
+  - [Sending across all mainnet pathways](#sending-across-all-mainnet-pathways)
 - [Next Steps](#next-steps)
 - [Production Deployment Checklist](#production-deployment-checklist)
   - [Profiling `lzReceive` and `lzCompose` Gas Usage](#profiling-lzreceive-and-lzcompose-gas-usage)
@@ -204,6 +205,44 @@ Once the message is delivered, you will be able to click on the destination tran
 Congratulations, you have now sent an OFT cross-chain!
 
 > If you run into any issues, refer to [Troubleshooting](#troubleshooting).
+
+### Sending across all mainnet pathways
+
+The script `scripts/send-oft-all-paths.sh` automates sending tokens across every pathway defined in `layerzero.mainnet.config.ts` bidirectionally. Starting with a single OFT token on Ethereum, it covers all 15 bidirectional pairs (30 sends total) across the six mainnets: Ethereum, BSC, Base, Polygon, Arbitrum, and Optimism.
+
+Execution is split into three sequential phases so that tokens are always available on the source chain before the next send:
+
+| Phase | Sends | Description |
+|-------|-------|-------------|
+| 1 | 5 | Ethereum → BSC, Base, Polygon, Arbitrum, Optimism |
+| 2 | 20 | All non-ETH bidirectional combinations |
+| 3 | 5 | BSC, Base, Polygon, Arbitrum, Optimism → Ethereum |
+
+**Dry run** – print all 30 commands without submitting any transactions:
+
+```bash
+bash ./scripts/send-oft-all-paths.sh --to <EVM_ADDRESS>
+```
+
+**Execute Phase 1** – send from Ethereum to all other networks:
+
+```bash
+bash ./scripts/send-oft-all-paths.sh --to <EVM_ADDRESS> --amount 0.1 --phase 1 --execute
+```
+
+Wait for Phase 1 transactions to be delivered (verify on [LayerZero Scan](https://layerzeroscan.com)), then run Phase 2:
+
+```bash
+bash ./scripts/send-oft-all-paths.sh --to <EVM_ADDRESS> --amount 0.1 --phase 2 --execute
+```
+
+After Phase 2 is delivered, consolidate all tokens back to Ethereum with Phase 3:
+
+```bash
+bash ./scripts/send-oft-all-paths.sh --to <EVM_ADDRESS> --amount 0.1 --phase 3 --execute
+```
+
+> The `--amount` flag accepts human-readable units (e.g. `0.1`). The `--to` address receives tokens on every destination chain.
 
 ## Next Steps
 
