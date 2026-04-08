@@ -20,6 +20,8 @@
     "wire:mainnet": "hardhat lz:oapp:wire --oapp-config layerzero.mainnet.config.ts",
     "wire:ledger:preview": "bash ./scripts/send-wiring-ledger.sh",
     "wire:ledger:send": "bash ./scripts/send-wiring-ledger.sh --execute",
+    "oft:send:preview": "bash ./scripts/send-oft-all-paths.sh",
+    "oft:send:execute": "bash ./scripts/send-oft-all-paths.sh --execute",
     "postinstall": "patch-package"
   },
   "resolutions": {
