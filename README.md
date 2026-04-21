@@ -138,11 +138,16 @@ oftAdapter: {
 
 ```bash
 pnpm run deploy
-``` 
+```
 - After deploying the OFT on the respective chains, you enable messaging by running the wiring
 
 ```bash
 pnpm run wire:mainnet
+```
+
+- Alternatively, you can export wiring transactions without broadcasting and submit them manually with a Ledger signer (see [Send Wiring Transactions with Ledger](#send-wiring-transactions-with-ledger)).
+```
+pnpm hardhat lz:oapp:wire --oapp-config layerzero.mainnet.config.ts --output-filename wiring-txns.json
 ```
 
 ## Send Wiring Transactions with Ledger
