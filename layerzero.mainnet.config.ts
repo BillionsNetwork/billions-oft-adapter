@@ -75,8 +75,8 @@ const pathways: TwoWayConfig[] = [
         ethContract, // Chain A contract
         bscContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [15, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -85,8 +85,8 @@ const pathways: TwoWayConfig[] = [
         ethContract, // Chain A contract
         baseContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [15, 10], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -95,8 +95,8 @@ const pathways: TwoWayConfig[] = [
         ethContract, // Chain A contract
         polContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [15, 120], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -105,8 +105,8 @@ const pathways: TwoWayConfig[] = [
         ethContract, // Chain A contract
         arbContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [15, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -115,8 +115,8 @@ const pathways: TwoWayConfig[] = [
         ethContract, // Chain A contract
         optContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [15, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -125,8 +125,8 @@ const pathways: TwoWayConfig[] = [
         baseContract, // Chain A contract
         bscContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [10, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -135,8 +135,8 @@ const pathways: TwoWayConfig[] = [
         baseContract, // Chain A contract
         polContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [10, 120], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -145,8 +145,8 @@ const pathways: TwoWayConfig[] = [
         baseContract, // Chain A contract
         arbContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [10, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -155,8 +155,8 @@ const pathways: TwoWayConfig[] = [
         baseContract, // Chain A contract
         optContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [10, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -165,8 +165,8 @@ const pathways: TwoWayConfig[] = [
         bscContract, // Chain A contract
         polContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [20, 120], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -175,8 +175,8 @@ const pathways: TwoWayConfig[] = [
         bscContract, // Chain A contract
         arbContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [20, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -185,8 +185,8 @@ const pathways: TwoWayConfig[] = [
         bscContract, // Chain A contract
         optContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [20, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -195,8 +195,8 @@ const pathways: TwoWayConfig[] = [
         polContract, // Chain A contract
         arbContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [120, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -205,8 +205,8 @@ const pathways: TwoWayConfig[] = [
         polContract, // Chain A contract
         optContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [120, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
@@ -215,8 +215,8 @@ const pathways: TwoWayConfig[] = [
         arbContract, // Chain A contract
         optContract, // Chain B contract
         [
-            ['LayerZero Labs', 'Google'],
-            [['Nethermind', 'Luganodes'], 1],
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [20, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
