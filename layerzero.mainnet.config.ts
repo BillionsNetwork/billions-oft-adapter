@@ -51,6 +51,11 @@ const optContract: OmniPointHardhat = {
     contractName: 'BillOFT',
 }
 
+const mantContract: OmniPointHardhat = {
+    eid: EndpointId.MANTLE_V2_MAINNET,
+    contractName: 'BillOFT',
+}
+
 // To connect all the above chains to each other, we need the following pathways:
 // Base <-> Arbitrum
 
@@ -122,6 +127,16 @@ const pathways: TwoWayConfig[] = [
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
+        ethContract, // Chain A contract
+        mantContract, // Chain B contract
+        [
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [15, 20], // [A to B confirmations, B to A confirmations]
+        [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
+    ],
+    [
         baseContract, // Chain A contract
         bscContract, // Chain B contract
         [
@@ -162,6 +177,16 @@ const pathways: TwoWayConfig[] = [
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
+        baseContract, // Chain A contract
+        mantContract, // Chain B contract
+        [
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [10, 20], // [A to B confirmations, B to A confirmations]
+        [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
+    ],
+    [
         bscContract, // Chain A contract
         polContract, // Chain B contract
         [
@@ -192,6 +217,16 @@ const pathways: TwoWayConfig[] = [
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
+        bscContract, // Chain A contract
+        mantContract, // Chain B contract
+        [
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [20, 20], // [A to B confirmations, B to A confirmations]
+        [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
+    ],
+    [
         polContract, // Chain A contract
         arbContract, // Chain B contract
         [
@@ -212,8 +247,38 @@ const pathways: TwoWayConfig[] = [
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
+        polContract, // Chain A contract
+        mantContract, // Chain B contract
+        [
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [120, 20], // [A to B confirmations, B to A confirmations]
+        [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
+    ],
+    [
         arbContract, // Chain A contract
         optContract, // Chain B contract
+        [
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [20, 20], // [A to B confirmations, B to A confirmations]
+        [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
+    ],
+    [
+        arbContract, // Chain A contract
+        mantContract, // Chain B contract
+        [
+            ['Nethermind', 'Google'],
+            [['Horizen', 'Luganodes'], 1],
+        ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+        [20, 20], // [A to B confirmations, B to A confirmations]
+        [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
+    ],
+    [
+        optContract, // Chain A contract
+        mantContract, // Chain B contract
         [
             ['Nethermind', 'Google'],
             [['Horizen', 'Luganodes'], 1],
@@ -234,6 +299,7 @@ export default async function () {
             { contract: polContract },
             { contract: arbContract },
             { contract: optContract },
+            { contract: mantContract },
         ],
         connections,
     }
