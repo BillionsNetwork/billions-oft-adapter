@@ -133,7 +133,7 @@ const pathways: TwoWayConfig[] = [
             ['Nethermind', 'P2P'],
             [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [15, 2], // [A to B confirmations, B to A confirmations]
+        [15, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
@@ -183,7 +183,7 @@ const pathways: TwoWayConfig[] = [
             ['Nethermind', 'P2P'],
             [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [10, 2], // [A to B confirmations, B to A confirmations]
+        [10, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
@@ -223,7 +223,7 @@ const pathways: TwoWayConfig[] = [
             ['Nethermind', 'P2P'],
             [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [20, 2], // [A to B confirmations, B to A confirmations]
+        [20, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
@@ -253,7 +253,7 @@ const pathways: TwoWayConfig[] = [
             ['Nethermind', 'P2P'],
             [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [120, 2], // [A to B confirmations, B to A confirmations]
+        [120, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
@@ -273,7 +273,7 @@ const pathways: TwoWayConfig[] = [
             ['Nethermind', 'P2P'],
             [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [20, 2], // [A to B confirmations, B to A confirmations]
+        [20, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
     [
@@ -283,7 +283,7 @@ const pathways: TwoWayConfig[] = [
             ['Nethermind', 'P2P'],
             [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [20, 2], // [A to B confirmations, B to A confirmations]
+        [20, 20], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
 ]
