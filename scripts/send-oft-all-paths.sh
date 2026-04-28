@@ -5,7 +5,7 @@
 # in layerzero.mainnet.config.ts in both directions.
 #
 # Execution is split into three phases:
-#   Phase 1: Ethereum → all 5 other networks           (requires token on Ethereum)
+#   Phase 1: Ethereum → all 6 other networks           (requires token on Ethereum)
 #   Phase 2: All non-ETH bidirectional combinations    (requires tokens from Phase 1)
 #   Phase 3: All other networks → Ethereum             (requires tokens from Phase 2)
 #
@@ -24,6 +24,7 @@ BASE_NETWORK="base-mainnet";      BASE_EID=30184
 POL_NETWORK="polygon-mainnet";    POL_EID=30109
 ARB_NETWORK="arbitrum-mainnet";   ARB_EID=30110
 OPT_NETWORK="optimism-mainnet";   OPT_EID=30111
+MNT_NETWORK="mantle-mainnet";     MNT_EID=30181
 
 OAPP_CONFIG="layerzero.mainnet.config.ts"
 
@@ -49,13 +50,14 @@ Description:
   are ordered into three phases so tokens are always available on the source
   chain before the next send.
 
-  Phase 1 (5 sends)  – Ethereum → BSC, Base, Polygon, Arbitrum, Optimism
-  Phase 2 (20 sends) – All non-ETH bidirectional combinations:
-    BSC↔Base, BSC↔Polygon, BSC↔Arbitrum, BSC↔Optimism
-    Base↔Polygon, Base↔Arbitrum, Base↔Optimism
-    Polygon↔Arbitrum, Polygon↔Optimism
-    Arbitrum↔Optimism
-  Phase 3 (5 sends)  – All other networks → Ethereum (consolidation)
+  Phase 1 (6 sends)  – Ethereum → BSC, Base, Polygon, Arbitrum, Optimism, Mantle
+  Phase 2 (30 sends) – All non-ETH bidirectional combinations:
+    BSC↔Base, BSC↔Polygon, BSC↔Arbitrum, BSC↔Optimism, BSC↔Mantle
+    Base↔Polygon, Base↔Arbitrum, Base↔Optimism, Base↔Mantle
+    Polygon↔Arbitrum, Polygon↔Optimism, Polygon↔Mantle
+    Arbitrum↔Optimism, Arbitrum↔Mantle
+    Optimism↔Mantle
+  Phase 3 (6 sends)  – All other networks → Ethereum (consolidation)
 
   Wait for each phase's transactions to be delivered (check LayerZero Scan)
   before running the next phase.
@@ -166,7 +168,7 @@ run_send() {
 run_phase1() {
   echo
   echo "============================================================"
-  echo "PHASE 1 – Ethereum → all other networks (5 sends)"
+  echo "PHASE 1 – Ethereum → all other networks (6 sends)"
   echo "============================================================"
 
   run_send "$ETH_NETWORK" "$ETH_EID" "$BNB_NETWORK"  "$BNB_EID"
@@ -174,6 +176,7 @@ run_phase1() {
   run_send "$ETH_NETWORK" "$ETH_EID" "$POL_NETWORK"  "$POL_EID"
   run_send "$ETH_NETWORK" "$ETH_EID" "$ARB_NETWORK"  "$ARB_EID"
   run_send "$ETH_NETWORK" "$ETH_EID" "$OPT_NETWORK"  "$OPT_EID"
+  run_send "$ETH_NETWORK" "$ETH_EID" "$MNT_NETWORK"  "$MNT_EID"
 }
 
 # ---------------------------------------------------------------------------
@@ -183,7 +186,7 @@ run_phase1() {
 run_phase2() {
   echo
   echo "============================================================"
-  echo "PHASE 2 – non-ETH bidirectional sends (20 sends)"
+  echo "PHASE 2 – non-ETH bidirectional sends (30 sends)"
   echo "(Requires Phase 1 tokens to have arrived on destination chains)"
   echo "============================================================"
 
@@ -203,6 +206,10 @@ run_phase2() {
   run_send "$BASE_NETWORK" "$BASE_EID" "$OPT_NETWORK"  "$OPT_EID"
   run_send "$OPT_NETWORK"  "$OPT_EID"  "$BASE_NETWORK" "$BASE_EID"
 
+  # Base ↔ Mantle
+  run_send "$BASE_NETWORK" "$BASE_EID" "$MNT_NETWORK"  "$MNT_EID"
+  run_send "$MNT_NETWORK"  "$MNT_EID"  "$BASE_NETWORK" "$BASE_EID"
+
   # BSC ↔ Polygon
   run_send "$BNB_NETWORK"  "$BNB_EID"  "$POL_NETWORK"  "$POL_EID"
   run_send "$POL_NETWORK"  "$POL_EID"  "$BNB_NETWORK"  "$BNB_EID"
@@ -215,6 +222,10 @@ run_phase2() {
   run_send "$BNB_NETWORK"  "$BNB_EID"  "$OPT_NETWORK"  "$OPT_EID"
   run_send "$OPT_NETWORK"  "$OPT_EID"  "$BNB_NETWORK"  "$BNB_EID"
 
+  # BSC ↔ Mantle
+  run_send "$BNB_NETWORK"  "$BNB_EID"  "$MNT_NETWORK"  "$MNT_EID"
+  run_send "$MNT_NETWORK"  "$MNT_EID"  "$BNB_NETWORK"  "$BNB_EID"
+
   # Polygon ↔ Arbitrum
   run_send "$POL_NETWORK"  "$POL_EID"  "$ARB_NETWORK"  "$ARB_EID"
   run_send "$ARB_NETWORK"  "$ARB_EID"  "$POL_NETWORK"  "$POL_EID"
@@ -223,9 +234,21 @@ run_phase2() {
   run_send "$POL_NETWORK"  "$POL_EID"  "$OPT_NETWORK"  "$OPT_EID"
   run_send "$OPT_NETWORK"  "$OPT_EID"  "$POL_NETWORK"  "$POL_EID"
 
+  # Polygon ↔ Mantle
+  run_send "$POL_NETWORK"  "$POL_EID"  "$MNT_NETWORK"  "$MNT_EID"
+  run_send "$MNT_NETWORK"  "$MNT_EID"  "$POL_NETWORK"  "$POL_EID"
+
   # Arbitrum ↔ Optimism
   run_send "$ARB_NETWORK"  "$ARB_EID"  "$OPT_NETWORK"  "$OPT_EID"
   run_send "$OPT_NETWORK"  "$OPT_EID"  "$ARB_NETWORK"  "$ARB_EID"
+
+  # Arbitrum ↔ Mantle
+  run_send "$ARB_NETWORK"  "$ARB_EID"  "$MNT_NETWORK"  "$MNT_EID"
+  run_send "$MNT_NETWORK"  "$MNT_EID"  "$ARB_NETWORK"  "$ARB_EID"
+
+  # Optimism ↔ Mantle
+  run_send "$OPT_NETWORK"  "$OPT_EID"  "$MNT_NETWORK"  "$MNT_EID"
+  run_send "$MNT_NETWORK"  "$MNT_EID"  "$OPT_NETWORK"  "$OPT_EID"
 }
 
 # ---------------------------------------------------------------------------
@@ -234,7 +257,7 @@ run_phase2() {
 run_phase3() {
   echo
   echo "============================================================"
-  echo "PHASE 3 – all networks → Ethereum (5 sends, consolidation)"
+  echo "PHASE 3 – all networks → Ethereum (6 sends, consolidation)"
   echo "(Requires Phase 2 tokens to have arrived on destination chains)"
   echo "============================================================"
 
@@ -243,6 +266,7 @@ run_phase3() {
   run_send "$POL_NETWORK"  "$POL_EID"  "$ETH_NETWORK" "$ETH_EID"
   run_send "$ARB_NETWORK"  "$ARB_EID"  "$ETH_NETWORK" "$ETH_EID"
   run_send "$OPT_NETWORK"  "$OPT_EID"  "$ETH_NETWORK" "$ETH_EID"
+  run_send "$MNT_NETWORK"  "$MNT_EID"  "$ETH_NETWORK" "$ETH_EID"
 }
 
 # ---------------------------------------------------------------------------
