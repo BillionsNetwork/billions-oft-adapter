@@ -108,6 +108,11 @@ const config: HardhatUserConfig = {
         //     url: process.env.BNB_TESTNET_RPC_URL,
         //     ...accounts,
         // },
+        // 'mantle-sepolia': {
+        //     eid: EndpointId.MANTLESEP_V2_TESTNET,
+        //     url: process.env.MANTLE_SEPOLIA_RPC_URL,
+        //     ...accounts,
+        // },
         // 'ethereum-sepolia': {
         //     eid: EndpointId.SEPOLIA_V2_TESTNET,
         //     url: process.env.ETHEREUM_SEPOLIA_RPC_URL,
@@ -141,6 +146,11 @@ const config: HardhatUserConfig = {
             url: process.env.BNB_MAINNET_RPC_URL,
             ...accounts,
         },
+        'mantle-mainnet': {
+            eid: EndpointId.MANTLE_V2_MAINNET,
+            url: process.env.MANTLE_MAINNET_RPC_URL,
+            ...accounts,
+        },
         'ethereum-mainnet': {
             eid: EndpointId.ETHEREUM_V2_MAINNET,
             url: process.env.ETHEREUM_MAINNET_RPC_URL,
@@ -168,6 +178,8 @@ const config: HardhatUserConfig = {
             'polygon-mainnet': process.env.ETHERSCAN_API_KEY || '',
             'bnb-testnet': process.env.ETHERSCAN_API_KEY || '',
             'bnb-mainnet': process.env.ETHERSCAN_API_KEY || '',
+            'mantle-sepolia': process.env.ETHERSCAN_API_KEY || '',
+            'mantle-mainnet': process.env.ETHERSCAN_API_KEY || '',
         },
         customChains: [
             {
@@ -264,6 +276,22 @@ const config: HardhatUserConfig = {
                 urls: {
                     apiURL: 'https://api.etherscan.io/v2/api?chainid=137',
                     browserURL: 'https://polygonscan.com',
+                },
+            },
+            {
+                network: 'mantle-sepolia',
+                chainId: 5003,
+                urls: {
+                    apiURL: 'https://api.etherscan.io/v2/api?chainid=5003',
+                    browserURL: 'https://sepolia.mantlescan.org',
+                },
+            },
+            {
+                network: 'mantle-mainnet',
+                chainId: 5000,
+                urls: {
+                    apiURL: 'https://api.etherscan.io/v2/api?chainid=5000',
+                    browserURL: 'https://mantlescan.org',
                 },
             },
         ],
