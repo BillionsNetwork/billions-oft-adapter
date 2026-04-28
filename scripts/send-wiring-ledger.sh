@@ -8,6 +8,7 @@ DEFAULT_NETWORKS=(
   polygon-mainnet
   arbitrum-mainnet
   optimism-mainnet
+  mantle-mainnet
 )
 
 NETWORKS=()
