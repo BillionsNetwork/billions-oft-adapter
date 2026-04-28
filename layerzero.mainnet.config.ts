@@ -130,7 +130,7 @@ const pathways: TwoWayConfig[] = [
         ethContract, // Chain A contract
         mantContract, // Chain B contract
         [
-            ['Nethermind', 'Google'],
+            ['Nethermind', 'P2P'],
             [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [15, 2], // [A to B confirmations, B to A confirmations]
@@ -180,7 +180,7 @@ const pathways: TwoWayConfig[] = [
         baseContract, // Chain A contract
         mantContract, // Chain B contract
         [
-            ['Nethermind', 'Google'],
+            ['Nethermind', 'P2P'],
             [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [10, 2], // [A to B confirmations, B to A confirmations]
@@ -220,7 +220,7 @@ const pathways: TwoWayConfig[] = [
         bscContract, // Chain A contract
         mantContract, // Chain B contract
         [
-            ['Nethermind', 'Google'],
+            ['Nethermind', 'P2P'],
             [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [20, 2], // [A to B confirmations, B to A confirmations]
@@ -250,7 +250,7 @@ const pathways: TwoWayConfig[] = [
         polContract, // Chain A contract
         mantContract, // Chain B contract
         [
-            ['Nethermind', 'Google'],
+            ['Nethermind', 'P2P'],
             [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [120, 2], // [A to B confirmations, B to A confirmations]
@@ -270,7 +270,7 @@ const pathways: TwoWayConfig[] = [
         arbContract, // Chain A contract
         mantContract, // Chain B contract
         [
-            ['Nethermind', 'Google'],
+            ['Nethermind', 'P2P'],
             [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [20, 2], // [A to B confirmations, B to A confirmations]
@@ -280,7 +280,7 @@ const pathways: TwoWayConfig[] = [
         optContract, // Chain A contract
         mantContract, // Chain B contract
         [
-            ['Nethermind', 'Google'],
+            ['Nethermind', 'P2P'],
             [['Horizen', 'Luganodes'], 1],
         ], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
         [20, 2], // [A to B confirmations, B to A confirmations]
