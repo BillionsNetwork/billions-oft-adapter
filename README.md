@@ -15,6 +15,7 @@ Project for converting existing Billions Network Token into a cross-chain token 
 - [Enable Messaging](#enable-messaging)
 - [Sending OFTs](#sending-ofts)
   - [Sending across all mainnet pathways](#sending-across-all-mainnet-pathways)
+- [Transfer Ownership](#transfer-ownership)
 - [Next Steps](#next-steps)
 - [Production Deployment Checklist](#production-deployment-checklist)
   - [Profiling `lzReceive` and `lzCompose` Gas Usage](#profiling-lzreceive-and-lzcompose-gas-usage)
@@ -179,6 +180,43 @@ pnpm hardhat lz:wiring:send --network ethereum-mainnet --omni-address 0x1a440760
 ```
 
 The task defaults to a dry run, prints the selected transactions and gas estimates, and only broadcasts when `--execute` is supplied.
+
+## Transfer Ownership
+
+Use this script to transfer ownership of all deployed Proxy and ProxyAdmin contracts, and set the LayerZero delegate on each Proxy, across all mainnet networks in a single command.
+
+For each network the task sends three transactions per deployed contract pair (`BillOFT` and `BillOFTAdapter` where applicable):
+
+1. `Proxy.setDelegate(newOwner)`
+2. `ProxyAdmin.transferOwnership(newOwner)`
+3. `Proxy.transferOwnership(newOwner)`
+
+**Prerequisites:**
+
+- Uncomment the mainnet network entries in `hardhat.config.ts`
+- Ensure your `.env` contains `LEDGER_ACCOUNT="0x..."` (or `PRIVATE_KEY` / `MNEMONIC`)
+- Open the Ethereum app on the Ledger device before running with `--execute`
+- Fund the signer address on every target network
+
+**Dry-run** – preview all transactions without broadcasting:
+
+```bash
+bash ./scripts/transfer-ownership.sh --new-owner 0xABC...
+```
+
+**Execute** – broadcast across all 7 mainnets:
+
+```bash
+bash ./scripts/transfer-ownership.sh --new-owner 0xABC... --execute
+```
+
+**Target a single network:**
+
+```bash
+bash ./scripts/transfer-ownership.sh --network ethereum-mainnet --new-owner 0xABC... --execute
+```
+
+The task defaults to a dry run, prints the addresses and calls for each contract pair, and only broadcasts when `--execute` is supplied. Gas is estimated per transaction and bumped by 20% by default (configurable with `--gas-bump-bps`).
 
 ## Verify Deployments
 To verify deployments you can execute script to verify for the desired network
