@@ -15,6 +15,7 @@ Project for converting existing Billions Network Token into a cross-chain token 
 - [Enable Messaging](#enable-messaging)
 - [Sending OFTs](#sending-ofts)
   - [Sending across all mainnet pathways](#sending-across-all-mainnet-pathways)
+- [Generate Safe Multisig Batch Files](#generate-safe-multisig-batch-files)
 - [Transfer Ownership](#transfer-ownership)
 - [Next Steps](#next-steps)
 - [Production Deployment Checklist](#production-deployment-checklist)
@@ -180,6 +181,48 @@ pnpm hardhat lz:wiring:send --network ethereum-mainnet --omni-address 0x1a440760
 ```
 
 The task defaults to a dry run, prints the selected transactions and gas estimates, and only broadcasts when `--execute` is supplied.
+
+## Generate Safe Multisig Batch Files For Wiring
+
+If your contracts are owned by a Safe multisig, you can convert a wiring transactions manifest into Safe Transaction Builder batch files and import them directly into the Safe Wallet UI instead of broadcasting transactions yourself.
+
+First, generate the wiring manifest without broadcasting:
+
+```bash
+pnpm hardhat lz:oapp:wire --oapp-config layerzero.mainnet.config.ts --output-filename wiring-txns.json
+```
+
+Then run the generator:
+
+```bash
+bash ./scripts/generate-safe-txns.sh --input wiring-txns.json
+```
+
+This produces one file per network under `safe-txns/`:
+
+```
+safe-txns/
+  ethereum-sepolia/safe-batch.json
+  bnb-testnet/safe-batch.json
+  base-sepolia/safe-batch.json
+  polygon-amoy/safe-batch.json
+  arbitrum-sepolia/safe-batch.json
+  optimism-sepolia/safe-batch.json
+  mantle-sepolia/safe-batch.json
+```
+
+To import a batch into Safe Wallet:
+
+1. Open [Safe Wallet](https://app.safe.global) and navigate to your Safe on the target network
+2. Go to **Transaction Builder** → **New Batch** → **Import**
+3. Upload the corresponding `safe-batch.json` file
+4. Review and submit
+
+Works with both testnet and mainnet manifests. To use a custom output directory:
+
+```bash
+bash ./scripts/generate-safe-txns.sh --input wiring-txns-update.json --output /tmp/safe-batches
+```
 
 ## Transfer Ownership
 
