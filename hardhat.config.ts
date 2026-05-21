@@ -18,8 +18,10 @@ import { HardhatUserConfig } from 'hardhat/types'
 import { EndpointId } from '@layerzerolabs/lz-definitions'
 
 import './type-extensions'
+import './tasks/generateSafeTxns'
 import './tasks/sendOFT'
 import './tasks/sendWiring'
+import './tasks/transferOwnership'
 
 // Set your preferred authentication method
 //
